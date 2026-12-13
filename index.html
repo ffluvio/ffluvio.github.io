@@ -59,54 +59,45 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,247,238,.9);backdrop
 .hero-cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .hero-cta .note{font-size:.92rem;opacity:.75}
 
-/* app walkthrough */
+/* app walkthrough: simulated receipt scan + two short clips of the real app */
 .demo{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0}
 .demo::before{content:"";position:absolute;width:min(480px,92%);aspect-ratio:1;border-radius:50%;background:var(--pink);top:50%;left:50%;transform:translate(-50%,-56%)}
-.phone{position:relative;width:292px;height:590px;background:var(--cream);border:3px solid var(--brown);border-radius:42px;padding:14px;box-shadow:0 40px 60px -30px rgba(99,75,68,.55);overflow:hidden}
-.phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:20px;background:var(--brown);border-radius:99px;z-index:5}
-.screen{position:absolute;inset:14px;padding:44px 12px 16px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;display:flex;flex-direction:column}
+.phone{position:relative;width:310px;background:var(--cream);border:3px solid var(--brown);border-radius:46px;padding:12px;box-shadow:0 40px 60px -30px rgba(99,75,68,.55)}
+.app{position:relative;aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#B7C3AC;font-size:11px;color:var(--brown)}
+.screen{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .screen.active{opacity:1;visibility:visible}
-.s-title{font-family:var(--font-head);font-weight:800;font-size:1.5rem;letter-spacing:-.03em;line-height:1.1}
-.s-sub{font-size:.8rem;opacity:.7;margin:2px 0 14px}
-/* screen 1: receipt */
-.receipt{position:relative;background:#fff;border-radius:6px 6px 0 0;padding:18px 16px 24px;margin:6px 8px 0;box-shadow:0 8px 20px -12px rgba(99,75,68,.5);overflow:hidden;
-  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 6px 8px,transparent 5px,#000 5.5px) bottom/12px 8px repeat-x;
-          mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,radial-gradient(circle at 6px 8px,transparent 5px,#000 5.5px) bottom/12px 8px repeat-x}
-.receipt .shop{text-align:center;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-.r-line{display:flex;justify-content:space-between;font-size:.8rem;padding:6px 0;border-bottom:1px dashed rgba(99,75,68,.25);font-variant-numeric:tabular-nums}
-.r-total{display:flex;justify-content:space-between;font-weight:700;font-size:.85rem;padding-top:10px}
-.scanline{position:absolute;left:0;right:0;height:3px;background:var(--orange);box-shadow:0 0 14px 4px rgba(245,124,71,.55);top:0;opacity:0}
-.screen.active .scanline{animation:scan 2.4s .3s ease-in-out forwards}
-@keyframes scan{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
-.status{margin-top:auto;background:var(--brown);color:var(--cream);border-radius:16px;padding:12px 14px;font-size:.85rem;font-weight:700;text-align:center;opacity:0;transform:translateY(10px)}
-.screen.active .status{animation:pop .5s 2.6s forwards}
-@keyframes pop{to{opacity:1;transform:none}}
-/* screen 2: pantry */
-.p-row{background:#fff;border-radius:14px;padding:11px 14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;font-size:.92rem;font-weight:500;opacity:0;transform:translateX(-14px)}
-.screen.active .p-row{animation:slide .5s forwards}
-.screen.active .p-row:nth-of-type(1){animation-delay:.2s}
-.screen.active .p-row:nth-of-type(2){animation-delay:.45s}
-.screen.active .p-row:nth-of-type(3){animation-delay:.7s}
-.screen.active .p-row:nth-of-type(4){animation-delay:.95s}
-@keyframes slide{to{opacity:1;transform:none}}
-.chip{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--pink)}
-.chip.warn{background:var(--orange);color:#fff}
-.chip.ok{background:var(--green);color:#fff}
-.hint{margin-top:auto;background:var(--pink);border-radius:16px;padding:12px 14px;font-size:.82rem;opacity:0}
-.screen.active .hint{animation:pop .5s 1.5s forwards}
-/* screen 3: recipes */
-.rc{border-radius:20px;padding:16px;margin-bottom:12px;opacity:0;transform:translateY(14px)}
-.screen.active .rc{animation:pop .55s forwards}
-.screen.active .rc:nth-of-type(1){animation-delay:.2s}
-.screen.active .rc:nth-of-type(2){animation-delay:.6s}
-.rc.a{background:var(--brown);color:var(--cream)}
-.rc.b{background:var(--pink)}
-.rc b{font-family:var(--font-head);font-size:1.15rem;letter-spacing:-.02em;display:block}
-.rc small{display:block;opacity:.8;font-size:.78rem;margin:4px 0 10px}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tags span{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.2)}
-.rc.b .tags span{background:#fff}
-.rc .go{display:inline-block;margin-top:12px;font-size:.78rem;font-weight:700;background:var(--orange);color:#fff;padding:6px 14px;border-radius:99px}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+/* receipt scan, drawn in the app's own look */
+.sc-head{display:flex;align-items:center;gap:9px;padding:16px 14px 4px}
+.sc-back{width:26px;height:26px;flex:none;border-radius:50%;background:#F6ECE6;display:grid;place-items:center;font-weight:700;font-size:13px}
+.sc-head b{display:block;font-family:var(--font-head);font-size:1.5em;letter-spacing:-.02em;line-height:1.1}
+.sc-head small{display:block;opacity:.75;font-size:.95em}
+.cam{position:relative;margin:12px 14px 0;height:53%;border-radius:18px;background:#3b312b;overflow:hidden;display:grid;place-items:center}
+.cam i{position:absolute;width:22px;height:22px;border:3px solid var(--orange);z-index:2}
+.cam i:nth-child(1){left:10px;top:10px;border-right:0;border-bottom:0;border-top-left-radius:8px}
+.cam i:nth-child(2){right:10px;top:10px;border-left:0;border-bottom:0;border-top-right-radius:8px}
+.cam i:nth-child(3){left:10px;bottom:10px;border-right:0;border-top:0;border-bottom-left-radius:8px}
+.cam i:nth-child(4){right:10px;bottom:10px;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.paper{position:relative;width:68%;background:#fff;padding:11px 10px 12px;border-radius:3px;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.35);color:#4a3b33}
+.paper .shop{text-align:center;font-weight:700;font-size:.8em;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+.r-line{display:flex;justify-content:space-between;padding:4px 3px;margin:0 -3px;border-radius:4px;font-size:.92em;font-variant-numeric:tabular-nums}
+.screen.active .r-line{animation:hit .5s forwards}
+.screen.active .r-line:nth-of-type(1){animation-delay:.7s}.screen.active .r-line:nth-of-type(2){animation-delay:1s}
+.screen.active .r-line:nth-of-type(3){animation-delay:1.3s}.screen.active .r-line:nth-of-type(4){animation-delay:1.6s}
+.screen.active .r-line:nth-of-type(5){animation-delay:1.9s}.screen.active .r-line:nth-of-type(6){animation-delay:2.2s}
+@keyframes hit{to{background:#FFDFCB}}
+.r-total{display:flex;justify-content:space-between;font-weight:700;font-size:.95em;border-top:1px dashed rgba(74,59,51,.4);margin-top:5px;padding-top:6px}
+.scanline{position:absolute;left:0;right:0;top:0;height:3px;background:var(--orange);box-shadow:0 0 16px 5px rgba(243,111,62,.6);opacity:0;z-index:3}
+.screen.active .scanline{animation:scan 2.4s .5s ease-in-out forwards}
+@keyframes scan{0%{top:0;opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
+.result{position:absolute;left:12px;right:12px;bottom:70px;background:#F6ECE6;border-radius:18px;padding:11px 12px;box-shadow:0 10px 24px -10px rgba(70,53,38,.5);opacity:0;transform:translateY(18px)}
+.screen.active .result{animation:rise .5s 3s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.result b{display:block;font-size:1.15em;margin-bottom:6px}
+.result .chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.result .chips span{background:#FFDFCB;border-radius:99px;padding:2px 9px;font-size:.92em;font-weight:500}
+.result .btn2{display:block;text-align:center;background:#604E43;color:#fff;font-weight:700;border-radius:99px;padding:8px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block}
 /* step controls */
 .steps{position:relative;display:flex;gap:10px;margin-top:26px}
 .steps button{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1rem;padding:11px 26px;border-radius:99px;background:var(--pink);color:var(--brown);position:relative;overflow:hidden;transition:background .25s,color .25s}
@@ -186,6 +177,7 @@ footer .wrap{border-top:1px solid rgba(255,247,238,.18);padding-top:28px;display
   .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}
   .screen *{animation:none!important;opacity:1!important;transform:none!important}
   .scanline{display:none}
+  .r-line{background:#FFDFCB}
 }
 
 @media (max-width:900px){
@@ -243,43 +235,37 @@ footer .wrap{border-top:1px solid rgba(255,247,238,.18);padding-top:28px;display
     </div>
 
     <div class="demo" id="demo">
-      <div class="phone" aria-hidden="true">
-        <!-- 1 BUY -->
+      <div class="phone" aria-hidden="true"><div class="app">
+        <!-- 1 BUY: simulated receipt scan (the clip does not contain one) -->
         <div class="screen active" data-step="0">
-          <div class="s-title" data-i18n="s1_t">New receipt</div>
-          <div class="s-sub" data-i18n="s1_s">Photograph it. We do the rest.</div>
-          <div class="receipt">
-            <div class="shop" data-i18n="s1_shop">Supermarket</div>
-            <div class="r-line"><span data-i18n="i_ban">Bananas</span><span>1.20</span></div>
-            <div class="r-line"><span data-i18n="i_milk">Milk</span><span>1.75</span></div>
-            <div class="r-line"><span data-i18n="i_spin">Spinach</span><span>2.40</span></div>
-            <div class="r-line"><span data-i18n="i_eggs">Eggs</span><span>3.90</span></div>
-            <div class="r-total"><span data-i18n="total">Total</span><span>9.25</span></div>
+          <div class="sc-head"><span class="sc-back">←</span><div><b>Kassenbon scannen</b><small>Halte die Kamera auf deinen Bon</small></div></div>
+          <div class="cam"><i></i><i></i><i></i><i></i>
+            <div class="paper">
+              <div class="shop">Supermarkt · St. Gallen</div>
+              <div class="r-line"><span>Milch 1 L</span><span>1.75</span></div>
+              <div class="r-line"><span>Spinat 200 g</span><span>2.40</span></div>
+              <div class="r-line"><span>Eier 6 Stk.</span><span>3.90</span></div>
+              <div class="r-line"><span>Tomaten 4 Stk.</span><span>3.20</span></div>
+              <div class="r-line"><span>Pasta 500 g</span><span>1.95</span></div>
+              <div class="r-line"><span>Joghurt 500 g</span><span>2.10</span></div>
+              <div class="r-total"><span>Total CHF</span><span>40.60</span></div>
+            </div>
             <div class="scanline"></div>
           </div>
-          <div class="status" data-i18n="s1_ok">✓ 4 items added to your pantry</div>
+          <div class="result"><b>✓ 12 Produkte erkannt</b>
+            <div class="chips"><span>Milch</span><span>Spinat</span><span>Eier</span><span>+9</span></div>
+            <span class="btn2">Zum Vorrat hinzufügen</span></div>
+          <img class="tabbar" src="images/app-tabbar-einkauf.png" alt="" width="400" height="88">
         </div>
-        <!-- 2 KNOW -->
+        <!-- 2 KNOW: short clip of the real app (pantry with expiry dates) -->
         <div class="screen" data-step="1">
-          <div class="s-title" data-i18n="s2_t">Your pantry</div>
-          <div class="s-sub" data-i18n="s2_s">Everything you have, at a glance.</div>
-          <div class="p-row"><span data-i18n="i_ban">Bananas</span><span class="chip" data-i18n="e_5d">5 days</span></div>
-          <div class="p-row"><span data-i18n="i_milk">Milk</span><span class="chip warn" data-i18n="e_2d">2 days</span></div>
-          <div class="p-row"><span data-i18n="i_spin">Spinach</span><span class="chip warn" data-i18n="e_1d">1 day</span></div>
-          <div class="p-row"><span data-i18n="i_eggs">Eggs</span><span class="chip ok" data-i18n="e_9d">9 days</span></div>
-          <div class="hint" data-i18n="s2_hint">⏰ Spinach and milk expire soon.</div>
+          <video muted playsinline preload="auto" disablepictureinpicture poster="media/poster-vorrat.jpg"><source src="media/app-vorrat.mp4" type="video/mp4"></video>
         </div>
-        <!-- 3 USE -->
+        <!-- 3 USE: short clip of the real app (recipe generation) -->
         <div class="screen" data-step="2">
-          <div class="s-title" data-i18n="s3_t">Cook tonight</div>
-          <div class="s-sub" data-i18n="s3_s">Ideas from what you already have.</div>
-          <div class="rc a"><b data-i18n="r1">Spinach omelette</b><small data-i18n="r1_d">15 min · uses what expires first</small>
-            <div class="tags"><span data-i18n="i_spin">Spinach</span><span data-i18n="i_eggs">Eggs</span><span data-i18n="i_milk">Milk</span></div>
-            <span class="go" data-i18n="go">Start cooking</span></div>
-          <div class="rc b"><b data-i18n="r2">Banana pancakes</b><small data-i18n="r2_d">20 min · no shopping needed</small>
-            <div class="tags"><span data-i18n="i_ban">Bananas</span><span data-i18n="i_eggs">Eggs</span><span data-i18n="i_milk">Milk</span></div></div>
+          <video muted playsinline preload="auto" disablepictureinpicture poster="media/poster-rezepte.jpg"><source src="media/app-rezepte.mp4" type="video/mp4"></video>
         </div>
-      </div>
+      </div></div>
       <div class="steps" role="tablist" aria-label="App walkthrough">
         <button role="tab" class="on" data-go="0"><span data-i18n="buy_l">buy</span><i></i></button>
         <button role="tab" data-go="1"><span data-i18n="know_l">know</span><i></i></button>
@@ -495,19 +481,25 @@ const demo=document.getElementById("demo"),
       screens=[...demo.querySelectorAll(".screen")],
       btns=[...demo.querySelectorAll(".steps button")],
       cap=document.getElementById("caption"),
-      DUR=4500;
+      DURS=[5400,3900,4400],               /* ms per step: scan simulation, pantry clip, recipe clip */
+      RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let cur=0,timer=null;
 function showCaption(){cap.textContent=T[lang]["cap"+cur]}
+function playVideo(v){if(!v||RM)return;try{v.currentTime=0}catch(e){}const p=v.play();if(p&&p.catch)p.catch(()=>{})}
 function go(i){
   cur=i;
-  screens.forEach((s,k)=>s.classList.toggle("active",k===i));
+  demo.style.setProperty("--dur",DURS[i]+"ms");
+  screens.forEach((s,k)=>{
+    s.classList.toggle("active",k===i);
+    const v=s.querySelector("video");
+    if(v){if(k===i)playVideo(v);else v.pause()}
+  });
   btns.forEach((b,k)=>{b.classList.remove("on");if(k===i){void b.offsetWidth;b.classList.add("on");b.setAttribute("aria-selected","true")}else b.setAttribute("aria-selected","false")});
   showCaption();
 }
-function loop(){clearTimeout(timer);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;timer=setTimeout(()=>{go((cur+1)%3);loop()},DUR)}
+function loop(){clearTimeout(timer);if(RM)return;timer=setTimeout(()=>{go((cur+1)%3);loop()},DURS[cur])}
 btns.forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.go);loop()}));
-demo.style.setProperty("--dur",DUR+"ms");
-demo.addEventListener("mouseenter",()=>{demo.classList.add("paused");clearTimeout(timer)});
+demo.addEventListener("mouseenter",()=>{demo.classList.add("paused");clearTimeout(timer);screens.forEach(s=>{const v=s.querySelector("video");if(v)v.pause()})});
 demo.addEventListener("mouseleave",()=>{demo.classList.remove("paused");go(cur);loop()});
 
 let start="en";
