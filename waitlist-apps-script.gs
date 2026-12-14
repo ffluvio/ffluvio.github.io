@@ -8,6 +8,9 @@
 // to grant the e-mail permission, then deploy as Web app (Execute as: Me, Access: Anyone).
 
 var SENDER_NAME = 'Fluvio';
+// Only needed if this script was NOT opened from the sheet via Extensions > Apps Script (standalone project).
+// Then paste the sheet ID here: the long part of the sheet URL between /d/ and /edit.
+var SHEET_ID = '';
 var SITE = 'https://ffluvio.github.io/';
 var CONTACT_EMAIL = 'info.ffluvio@gmail.com'; // shown in the mail footer; check that this is the right address
 var LINKEDIN_LISA = 'https://www.linkedin.com/in/lisa-schmuki/';
@@ -24,7 +27,7 @@ function doPost(e) {
     var lang = d.lang === 'de' ? 'de' : 'en';
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) return out({ok: false});
 
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    var sheet = getSheet();
     var n = sheet.getLastRow() - 1;
     if (n > 0) {
       var known = sheet.getRange(2, 4, n, 1).getValues().map(function (r) { return String(r[0]).toLowerCase(); });
@@ -48,7 +51,8 @@ function doPost(e) {
     sheet.getRange(row, 6).setValue(status); // sign-up is saved even if the mail fails
     return out({ok: true});
   } catch (err) {
-    return out({ok: false});
+    console.error('doPost failed: ' + err);
+    return out({ok: false, error: String(err)});
   } finally {
     lock.releaseLock();
   }
@@ -87,6 +91,18 @@ function sendConfirmation(email, first, lang) {
     '</div></div>';
 
   MailApp.sendEmail({to: email, subject: subject, body: text, htmlBody: html, name: SENDER_NAME});
+}
+
+function getSheet() {
+  var ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error('No sheet found: open the script from the sheet (Extensions > Apps Script) or set SHEET_ID.');
+  return ss.getSheets()[0];
+}
+
+// Run this from the editor to simulate a sign-up: it must add a row and send a mail. Result appears under View > Logs.
+function testPost() {
+  var r = doPost({postData: {contents: JSON.stringify({first: 'Test', last: 'Person', email: Session.getActiveUser().getEmail(), lang: 'de'})}});
+  console.log(r.getContent());
 }
 
 // Run this once from the editor: grants the e-mail permission and sends a test mail to yourself.
