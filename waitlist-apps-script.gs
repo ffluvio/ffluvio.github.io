@@ -1,16 +1,94 @@
-// Fluvio waitlist: Google Apps Script web app that appends sign-ups to the bound Google Sheet.
-// Sheet header (row 1): Timestamp | First name | Last name | Email | Language
+// Fluvio waitlist: Google Apps Script web app.
+// Saves every sign-up to the bound Google Sheet and sends a confirmation e-mail.
+//
+// Sheet header (row 1), exactly in this order:
+//   Timestamp | First name | Last name | Email | Language | Mail
+//
+// Setup: see ANLEITUNG in the chat / README. Run testMail() once from the editor
+// to grant the e-mail permission, then deploy as Web app (Execute as: Me, Access: Anyone).
+
+var SENDER_NAME = 'Fluvio';
+var SITE = 'https://ffluvio.github.io/';
+
 function doPost(e) {
+  var lock = LockService.getScriptLock();
   try {
+    lock.waitLock(10000);
     var d = JSON.parse(e.postData.contents);
-    var email = String(d.email || '').trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return out({ok: false});
+    var email = String(d.email || '').trim().toLowerCase();
+    var first = clean(d.first);
+    var last = clean(d.last);
+    var lang = d.lang === 'de' ? 'de' : 'en';
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) return out({ok: false});
+
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    sheet.appendRow([new Date(), String(d.first || '').trim(), String(d.last || '').trim(), email, d.lang || '']);
+    var n = sheet.getLastRow() - 1;
+    if (n > 0) {
+      var known = sheet.getRange(2, 4, n, 1).getValues().map(function (r) { return String(r[0]).toLowerCase(); });
+      if (known.indexOf(email) > -1) return out({ok: true, duplicate: true}); // no second mail to the same address
+    }
+
+    sheet.appendRow([new Date(), first, last, email, lang, '']);
+    var row = sheet.getLastRow();
+
+    var status = 'not sent';
+    try {
+      if (MailApp.getRemainingDailyQuota() > 0) {
+        sendConfirmation(email, first, lang);
+        status = 'sent';
+      } else {
+        status = 'quota reached';
+      }
+    } catch (err) {
+      status = 'error';
+    }
+    sheet.getRange(row, 6).setValue(status); // sign-up is saved even if the mail fails
     return out({ok: true});
   } catch (err) {
     return out({ok: false});
+  } finally {
+    lock.releaseLock();
   }
+}
+
+function sendConfirmation(email, first, lang) {
+  var de = lang === 'de';
+  var hello = first ? (de ? 'Hallo ' : 'Hi ') + first : (de ? 'Hallo' : 'Hi');
+  var subject = de ? 'Du stehst auf der Fluvio-Warteliste' : 'You are on the Fluvio waitlist';
+  var paras = de ? [
+    'Danke für dein Interesse an Fluvio! Du stehst jetzt auf unserer Warteliste und gehörst zu den Ersten, die Zugang erhalten.',
+    'Fluvio macht aus deinen Kassenzetteln eine klare Übersicht: Was ist zu Hause, was läuft bald ab und was kannst du heute kochen. Wir melden uns, sobald es losgeht.',
+    'Du hast dich auf ' + SITE + ' mit dieser E-Mail-Adresse eingetragen. Wir nutzen deine Daten nur, um dich über den Start von Fluvio zu informieren. Wenn du nicht mehr auf der Liste stehen möchtest, antworte einfach auf diese E-Mail.'
+  ] : [
+    'Thank you for your interest in Fluvio! You are now on our waitlist and will be among the first to get access.',
+    'Fluvio turns your grocery receipts into a clear overview: what is at home, what is about to expire and what you can cook tonight. We will get in touch as soon as we start.',
+    'You signed up at ' + SITE + ' with this e-mail address. We only use your data to tell you when Fluvio launches. If you no longer want to be on the list, just reply to this e-mail.'
+  ];
+  var bye = de ? 'Lisa und Vanessa' : 'Lisa and Vanessa';
+
+  var text = hello + '\n\n' + paras.join('\n\n') + '\n\n' + bye + '\nFluvio';
+  var html = '<div style="font-family:Arial,Helvetica,sans-serif;background:#FFF7EE;padding:24px;color:#614B44">' +
+    '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;padding:28px">' +
+    '<div style="font-size:26px;font-weight:bold;color:#7A9B6B;margin-bottom:16px">Fluvio</div>' +
+    '<p style="font-size:16px;line-height:1.5"><b>' + esc(hello) + '</b></p>' +
+    paras.map(function (p) { return '<p style="font-size:15px;line-height:1.6">' + esc(p) + '</p>'; }).join('') +
+    '<p style="font-size:15px;line-height:1.6">' + esc(bye) + '<br>Fluvio</p>' +
+    '</div></div>';
+
+  MailApp.sendEmail({to: email, subject: subject, body: text, htmlBody: html, name: SENDER_NAME});
+}
+
+// Run this once from the editor: grants the e-mail permission and sends a test mail to yourself.
+function testMail() {
+  sendConfirmation(Session.getActiveUser().getEmail(), 'Test', 'de');
+}
+
+function clean(v) {
+  var s = String(v || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 80);
+  return /^[=+\-@]/.test(s) ? "'" + s : s; // keeps sheet formulas out of the table
+}
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 function out(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
