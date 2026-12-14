@@ -179,6 +179,8 @@ input:focus{border-color:var(--orange)}
 
 footer{background:var(--cocoa);color:var(--cream);padding:0 0 40px}
 footer .wrap{border-top:1px solid rgba(255,247,238,.18);padding-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem;opacity:.8}
+footer a{color:inherit;text-decoration:underline}
+.done .hint a{color:var(--cocoa);font-weight:600;text-decoration:underline}
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
@@ -399,7 +401,7 @@ footer .wrap{border-top:1px solid rgba(255,247,238,.18);padding-top:28px;display
 <footer>
   <div class="wrap">
     <span>© 2026 Fluvio · Food Flow App</span>
-    <span data-i18n="foot">Made in St. Gallen, Switzerland</span>
+    <span><span data-i18n="foot">Made in St. Gallen, Switzerland</span> · <a href="mailto:info.ffluvio@gmail.com">info.ffluvio@gmail.com</a></span>
   </div>
 </footer>
 
@@ -411,6 +413,7 @@ footer .wrap{border-top:1px solid rgba(255,247,238,.18);padding-top:28px;display
 /* Set to true as soon as the Apps Script that sends the confirmation e-mail is deployed (see waitlist-apps-script.gs).
    While false, the success panel does not promise an e-mail. */
 const CONFIRMATION_EMAIL = false;
+const CONTACT_EMAIL = "info.ffluvio@gmail.com"; /* same address as in the confirmation mail */
 const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwcGeK-xZDyic1pCm3t9GJ5eF4eRnES1J-7BpC4GplI3KCbZcphycPIW17aZAUGdfqS/exec";
 
 const T = {
@@ -450,7 +453,7 @@ const T = {
   done_thanks:"Thank you, {name}.",done_thanks0:"Thank you.",
   done_later:"We will let you know as soon as Fluvio is ready for you.",
   done_mail:"We have sent a confirmation to {email}.",
-  done_spam:"Nothing there? Please check your spam folder.",
+  done_spam:"Nothing there? Please check your spam folder or write to us:",
   done_demo:"Demo mode: nothing was saved.",
   ok:"You are on the list. Thank you!",demo:"Demo mode: nothing was saved yet.",
   err_name:"Please enter your first and last name.",err_mail:"Please enter a valid email address.",err_cons:"Please confirm the consent box.",err_net:"Something went wrong. Please try again.",
@@ -492,7 +495,7 @@ const T = {
   done_thanks:"Danke, {name}.",done_thanks0:"Danke.",
   done_later:"Wir melden uns, sobald Fluvio für dich bereit ist.",
   done_mail:"Wir haben dir eine Bestätigung an {email} geschickt.",
-  done_spam:"Nichts angekommen? Schau bitte auch im Spam-Ordner nach.",
+  done_spam:"Nichts angekommen? Schau bitte auch im Spam-Ordner nach oder schreib uns:",
   done_demo:"Demo-Modus: Es wurde nichts gespeichert.",
   ok:"Du stehst auf der Liste. Danke!",demo:"Demo-Modus: Es wurde noch nichts gespeichert.",
   err_name:"Bitte gib deinen Vor- und Nachnamen ein.",err_mail:"Bitte gib eine gültige E-Mail-Adresse ein.",err_cons:"Bitte bestätige das Einverständnis.",err_net:"Etwas ist schiefgelaufen. Bitte versuche es erneut.",
@@ -552,7 +555,9 @@ function renderDone(){
   document.getElementById("doneTitle").textContent=t.done_title;
   const thanks=d.first?t.done_thanks.replace("{name}",d.first):t.done_thanks0;
   document.getElementById("doneText").textContent=thanks+" "+(CONFIRMATION_EMAIL?t.done_mail.replace("{email}",d.email):t.done_later);
-  document.getElementById("doneHint").textContent=d.demo?t.done_demo:(CONFIRMATION_EMAIL?t.done_spam:"");
+  var hint=document.getElementById("doneHint");
+  hint.textContent=d.demo?t.done_demo:(CONFIRMATION_EMAIL?t.done_spam+" ":"");
+  if(!d.demo&&CONFIRMATION_EMAIL){var a=document.createElement("a");a.href="mailto:"+CONTACT_EMAIL;a.textContent=CONTACT_EMAIL;hint.appendChild(a)}
 }
 function showDone(first,email,demo){
   doneState={first,email,demo};renderDone();
