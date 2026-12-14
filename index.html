@@ -577,12 +577,6 @@ form.addEventListener("submit",async ev=>{
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
-/* QR code / shared link with #wtop: after everything has loaded, land exactly on the sign-up form */
-window.addEventListener("load",function(){
-  if(location.hash!=="#wtop")return;
-  var t=document.getElementById("wtop");
-  if(t)setTimeout(function(){t.scrollIntoView({block:"start"})},150);
-});
 </script>
 </body>
 </html>
