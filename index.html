@@ -153,6 +153,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,247,238,.9);backdrop
 
 /* waitlist */
 .wait{background:var(--cocoa);color:var(--cream);overflow:hidden}
+#wtop{scroll-margin-top:96px}
 .wait-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
 .wait h2{color:var(--orange);font-size:clamp(1.9rem,3.6vw,2.9rem)}
 .wait .lead{margin-bottom:34px;color:var(--cream)}
@@ -199,7 +200,7 @@ footer .wrap{border-top:1px solid rgba(255,247,238,.18);padding-top:28px;display
   .nav-right a.link{display:none}
   .nav-right .btn.small{padding:9px 14px;font-size:.8rem}
   .brand{font-size:1.4rem}
-  .wait-art{max-width:220px;order:-1}
+  .wait-art{max-width:160px;order:1}
   .team{gap:12px}
   .member{padding:24px 12px}
   .member img{width:104px;height:104px}
@@ -221,7 +222,7 @@ footer .wrap{border-top:1px solid rgba(255,247,238,.18);padding-top:28px;display
         <button data-lang="en" aria-pressed="true">EN</button>
         <button data-lang="de" aria-pressed="false">DE</button>
       </div>
-      <a class="btn small" href="#waitlist" data-i18n="nav_cta">Join the waitlist</a>
+      <a class="btn small" href="#wtop" data-i18n="nav_cta">Join the waitlist</a>
     </div>
   </div>
 </header>
@@ -237,7 +238,7 @@ footer .wrap{border-top:1px solid rgba(255,247,238,.18);padding-top:28px;display
       <p class="tag" data-i18n-html="hero_tag">Your groceries,<br>from receipt to recipe.</p>
       <p class="lead" data-i18n="hero_lead">Snap a photo of your receipt. Fluvio shows you what is in your kitchen, what is about to expire and what you can cook tonight.</p>
       <div class="hero-cta">
-        <a class="btn" href="#waitlist" data-i18n="hero_cta">Get early access</a>
+        <a class="btn" href="#wtop" data-i18n="hero_cta">Get early access</a>
         <span class="note" data-i18n="hero_note">Free for households. No spam.</span>
       </div>
     </div>
@@ -364,7 +365,7 @@ footer .wrap{border-top:1px solid rgba(255,247,238,.18);padding-top:28px;display
 <!-- WAITLIST -->
 <section class="wait" id="waitlist">
   <div class="wrap wait-grid">
-    <div>
+    <div id="wtop">
       <h2 id="wTitle" data-i18n-html="w_title">If you feel like Sandra or Lukas, sign up and be the first to get access!</h2>
       <p class="lead" id="wLead" data-i18n="w_lead">Join the waitlist and we will let you know as soon as Fluvio is ready for you.</p>
       <form id="wl" novalidate>
