@@ -9,6 +9,9 @@
 
 var SENDER_NAME = 'Fluvio';
 var SITE = 'https://ffluvio.github.io/';
+var CONTACT_EMAIL = 'info.ffluvio@gmail.com'; // shown in the mail footer; check that this is the right address
+var LINKEDIN_LISA = 'https://www.linkedin.com/in/lisa-schmuki/';
+var LINKEDIN_VANESSA = 'https://www.linkedin.com/in/vanessanadine-hoppler/';
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -65,14 +68,22 @@ function sendConfirmation(email, first, lang) {
     'You signed up at ' + SITE + ' with this e-mail address. We only use your data to tell you when Fluvio launches. If you no longer want to be on the list, just reply to this e-mail.'
   ];
   var bye = de ? 'Lisa und Vanessa' : 'Lisa and Vanessa';
+  var title = de ? 'Willkommen bei Fluvio' : 'Welcome to Fluvio';
+  var questions = de ? 'Fragen oder Anregungen? Schreib uns jederzeit:' : 'Questions or ideas? Write to us any time:';
 
-  var text = hello + '\n\n' + paras.join('\n\n') + '\n\n' + bye + '\nFluvio';
+  var text = title + '\n\n' + hello + ',\n\n' + paras.join('\n\n') + '\n\n' + bye + '\nFluvio\n\n' +
+    questions + ' ' + CONTACT_EMAIL + '\nLinkedIn: Lisa ' + LINKEDIN_LISA + ' | Vanessa ' + LINKEDIN_VANESSA;
+  var link = 'color:#F57B48;text-decoration:none;font-weight:bold';
   var html = '<div style="font-family:Arial,Helvetica,sans-serif;background:#FFF7EE;padding:24px;color:#614B44">' +
     '<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;padding:28px">' +
-    '<div style="font-size:26px;font-weight:bold;color:#7A9B6B;margin-bottom:16px">Fluvio</div>' +
-    '<p style="font-size:16px;line-height:1.5"><b>' + esc(hello) + '</b></p>' +
+    '<a href="' + SITE + '"><img src="' + SITE + 'images/fluvio-logo.png" alt="Fluvio" width="140" style="display:block;border:0;margin-bottom:20px"></a>' +
+    '<h1 style="font-size:22px;line-height:1.3;margin:0 0 16px;color:#463526">' + esc(title) + '</h1>' +
+    '<p style="font-size:16px;line-height:1.5"><b>' + esc(hello) + ',</b></p>' +
     paras.map(function (p) { return '<p style="font-size:15px;line-height:1.6">' + esc(p) + '</p>'; }).join('') +
     '<p style="font-size:15px;line-height:1.6">' + esc(bye) + '<br>Fluvio</p>' +
+    '<hr style="border:0;border-top:1px solid #FFDFCB;margin:24px 0 16px">' +
+    '<p style="font-size:13px;line-height:1.6;margin:0">' + esc(questions) + ' <a href="mailto:' + CONTACT_EMAIL + '" style="' + link + '">' + CONTACT_EMAIL + '</a><br>' +
+    'LinkedIn: <a href="' + LINKEDIN_LISA + '" style="' + link + '">Lisa Schmuki</a> · <a href="' + LINKEDIN_VANESSA + '" style="' + link + '">Vanessa N. Hoppler</a></p>' +
     '</div></div>';
 
   MailApp.sendEmail({to: email, subject: subject, body: text, htmlBody: html, name: SENDER_NAME});
